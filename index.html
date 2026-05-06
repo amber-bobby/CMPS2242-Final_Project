@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belize Public Holidays 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══ HERO ══════════════════════════════════════════════ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Belize Public Holidays</h1>
+      <p class="hero-sub">2026 · Official Gazette · REST API Explorer</p>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C300,80 900,0 1200,40 L1200,80 L0,80 Z" fill="var(--white)"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ══ TODAY BANNER ══════════════════════════════════════ -->
+  <div class="today-banner" id="todayBanner">
+    <div class="today-inner">
+      <span class="today-datebadge" id="todayDateBadge">—</span>
+      <span class="today-msg" id="todayMsg">Checking…</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ── NEXT HOLIDAY ──────────────────────────────────── -->
+    <section class="next-card" id="nextCard">
+      <div class="next-countdown">
+        <span class="next-num" id="nextDays">—</span>
+        <span class="next-unit">days away</span>
+      </div>
+      <div class="next-info">
+        <h2 id="nextName">Loading next holiday…</h2>
+        <p  id="nextDate"></p>
+      </div>
+      <div class="next-badge">NEXT UP</div>
+    </section>
+
+    <!-- ── MONTH CARDS ───────────────────────────────────── -->
+    <div class="month-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon ci-sea">📅</div>
+          <div>
+            <div class="card-title">This Month</div>
+            <div class="card-sub" id="thisMonthLabel">—</div>
+          </div>
+        </div>
+        <div id="thisMonthList"><p class="loading-txt">Loading…</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon ci-jungle">🗓️</div>
+          <div>
+            <div class="card-title">Next Month</div>
+            <div class="card-sub" id="nextMonthLabel">—</div>
+          </div>
+        </div>
+        <div id="nextMonthList"><p class="loading-txt">Loading…</p></div>
+      </div>
+
+    </div>
+
+    <!-- ── PILL CARDS ────────────────────────────────────── -->
+    <div class="pill-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon ci-sun">🎉</div>
+          <div>
+            <div class="card-title">All Occasions</div>
+            <div class="card-sub">14 official holidays · 2026</div>
+          </div>
+        </div>
+        <div class="pill-list" id="occasionList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon ci-reef">📆</div>
+          <div>
+            <div class="card-title">Holiday Weekdays</div>
+            <div class="card-sub">Day of week for each holiday</div>
+          </div>
+        </div>
+        <div class="pill-list" id="dayList"></div>
+      </div>
+
+    </div>
+
+    <!-- ── API EXPLORER ──────────────────────────────────── -->
+    <section class="explorer">
+      <h2 class="explorer-title">API Explorer</h2>
+      <p class="explorer-sub">Click <strong>Try it</strong> on any endpoint to see the live JSON response.</p>
+      <div id="endpointList"></div>
+    </section>
+
+  </main>
+
+  <!-- ══ RESPONSE MODAL ════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-ep" id="modalEp">—</span>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre id="modalPre"><span class="txt-muted">Fetching…</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Belize Holidays API · Powered by Go + PostgreSQL ·
+       Data sourced from the <em>Official Gazette, Belmopan, 6 November 2025</em></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
